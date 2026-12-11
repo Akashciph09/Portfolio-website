@@ -120,3 +120,18 @@
     @apply bg-background text-foreground;
   }
 }
+
+.portfolio [id]:not(#home) {
+  scroll-margin-top: 4rem;
+}
+
+.portfolio :is(a, button):focus-visible {
+  outline: 2px solid var(--color-lime-300);
+  outline-offset: 4px;
+}
+
+.portfolio-hero {
+  background:
+    radial-gradient(ellipse at 85% 20%, rgb(190 242 100 / 10%), transparent 50%),
+    linear-gradient(110deg, #111110, #171914);
+}
