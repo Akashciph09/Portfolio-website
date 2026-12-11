@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Akash Singh | Site Reliability Engineer",
-  description: "Akash Singh, Site Reliability Engineer at Treebo Hospitality Ventures. Explore his experience, technical skills, and projects.",
+  title: "Akash Singh | Software Development Engineer",
+  description: "Portfolio of Akash Singh, a software development engineer working across full-stack applications, automation, and production reliability.",
 };
 
 export default function RootLayout({

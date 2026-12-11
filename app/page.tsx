@@ -9,6 +9,7 @@ import {
   Phone,
   MapPin,
   ExternalLink,
+  ArrowDownRight,
   Code,
   Briefcase,
   GraduationCap,
@@ -63,7 +64,8 @@ const Portfolio = () => {
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      element.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
       setMobileMenuOpen(false);
     }
   };
@@ -166,31 +168,32 @@ const Portfolio = () => {
     },
   ];
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
+    <div className="portfolio min-h-screen bg-[#111110] text-stone-100">
       {/* Navigation */}
       <nav
         className={`fixed top-0 w-full z-50 transition-all duration-300 ${
           isScrolled
-            ? "bg-gray-900/95 backdrop-blur-sm shadow-lg"
+            ? "border-b border-white/10 bg-[#111110]/95 backdrop-blur-md"
             : "bg-transparent"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
-            <div className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
-              AS
-            </div>
+            <button type="button" onClick={() => scrollToSection("home")} className="flex items-center gap-3 font-semibold tracking-tight">
+              <span className="grid size-8 place-items-center rounded-md bg-lime-300 font-mono text-xs text-stone-950" aria-hidden="true">AS</span>
+              Akash Singh
+            </button>
 
             {/* Desktop Menu */}
-            <div className="hidden lg:flex space-x-6">
+            <div className="hidden lg:flex items-center gap-6 text-sm font-medium">
               {sections.map((item) => (
                 <button
                   key={item}
                   onClick={() => scrollToSection(item.toLowerCase())}
-                  className={`transition-colors duration-300 hover:text-blue-400 ${
+                  className={`transition-colors duration-300 hover:text-lime-300 ${
                     activeSection === item.toLowerCase()
-                      ? "text-blue-400"
-                      : "text-gray-300"
+                      ? "text-lime-300"
+                      : "text-stone-300"
                   }`}
                 >
                   {item}
@@ -200,7 +203,7 @@ const Portfolio = () => {
 
             {/* Mobile Menu Button */}
             <button
-              className="lg:hidden"
+              className="rounded-md border border-white/15 p-2 lg:hidden"
               aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"}
               aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -212,13 +215,13 @@ const Portfolio = () => {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-gray-900 border-t border-gray-800">
+          <div className="lg:hidden bg-[#111110] border-t border-white/10">
             <div className="px-2 pt-2 pb-3 space-y-1">
               {sections.map((item) => (
                 <button
                   key={item}
                   onClick={() => scrollToSection(item.toLowerCase())}
-                  className="block w-full text-left px-3 py-2 text-gray-300 hover:text-blue-400 hover:bg-gray-800 rounded-md"
+                  className="block w-full text-left px-3 py-2 text-stone-300 hover:text-lime-300 hover:bg-white/10 rounded-md"
                 >
                   {item}
                 </button>
@@ -231,43 +234,39 @@ const Portfolio = () => {
       {/* Hero Section */}
       <section
         id="home"
-        className="min-h-screen flex items-center justify-center px-4 pt-16"
+        className="portfolio-hero px-5 pb-16 pt-28 sm:pb-24 sm:pt-36 lg:pb-28 lg:pt-40"
       >
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6 animate-fade-in">
-            <h1 className="text-5xl md:text-7xl font-bold">
-              Hi, I&apos;m{" "}
-              <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
-                Akash Singh
-              </span>
-            </h1>
-            <h2 className="text-2xl md:text-3xl text-gray-300">
-              Site Reliability Engineer
-            </h2>
-            <p className="text-gray-400 text-lg">
-              Production reliability, automation, and full-stack engineering
+        <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[1.35fr_1fr] lg:gap-20">
+          <div className="space-y-6">
+            <p className="flex items-center gap-2 font-mono text-xs tracking-wide text-stone-300">
+              <MapPin className="size-4 text-lime-300" aria-hidden="true" />
+              Bangalore, Karnataka
             </p>
-            <div className="flex gap-4 pt-4">
-              <Button
-                className="bg-blue-500 hover:bg-blue-600 text-white"
-                onClick={() => scrollToSection("contact")}
-              >
+            <div className="space-y-4">
+              <h1 className="text-[clamp(3rem,8vw,7rem)] font-semibold leading-[0.95] tracking-[-0.07em]">
+                Akash Singh
+              </h1>
+              <h2 className="text-xl font-medium tracking-tight text-lime-300 sm:text-3xl">
+                Software Development Engineer
+              </h2>
+            </div>
+            <p className="max-w-lg text-base leading-relaxed text-stone-300 sm:text-lg">
+              I build full-stack applications and automate production workflows.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Button size="lg" className="bg-lime-300 text-stone-950 hover:bg-lime-200" onClick={() => scrollToSection("projects")}>
+                View Projects <ArrowDownRight aria-hidden="true" />
+              </Button>
+              <Button size="lg" variant="outline" className="border-white/20 bg-transparent text-stone-100 hover:bg-white/10 hover:text-white" onClick={() => scrollToSection("contact")}>
                 Get in Touch
               </Button>
-              <Button
-                variant="outline"
-                className="border-blue-500 text-blue-400 hover:bg-blue-500/10"
-                onClick={() => scrollToSection("projects")}
-              >
-                View Projects
-              </Button>
             </div>
-            <div className="flex gap-4 pt-4">
+            <div className="flex flex-wrap gap-5 pt-2">
               <a
                 href="https://github.com/Akashciph09"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-400 hover:text-blue-400 transition-colors"
+                className="text-stone-400 hover:text-lime-300 transition-colors"
                 title="GitHub"
               >
                 <Github className="w-6 h-6" />
@@ -276,7 +275,7 @@ const Portfolio = () => {
                 href="https://www.linkedin.com/in/akash-singh-114536246/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-400 hover:text-blue-400 transition-colors"
+                className="text-stone-400 hover:text-lime-300 transition-colors"
                 title="LinkedIn"
               >
                 <Linkedin className="w-6 h-6" />
@@ -285,7 +284,7 @@ const Portfolio = () => {
                 href="https://leetcode.com/u/singh_akash09/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-400 hover:text-orange-400 transition-colors"
+                className="text-stone-400 hover:text-orange-400 transition-colors"
                 title="LeetCode"
               >
                 <Code className="w-6 h-6" />
@@ -294,47 +293,46 @@ const Portfolio = () => {
                 href="https://codeforces.com/profile/Akashlnm09"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-400 hover:text-cyan-400 transition-colors"
+                className="text-stone-400 hover:text-cyan-400 transition-colors"
                 title="Codeforces"
               >
                 <Trophy className="w-6 h-6" />
               </a>
               <a
                 href="mailto:akashsingh512367@gmail.com"
-                className="text-gray-400 hover:text-blue-400 transition-colors"
+                className="text-stone-400 hover:text-lime-300 transition-colors"
                 title="Email"
               >
                 <Mail className="w-6 h-6" />
               </a>
             </div>
           </div>
-          <div className="flex justify-center">
-            <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full blur-3xl opacity-30 animate-pulse"></div>
-              <Image
-                width={320}
-                height={320}
-                src="/images/profile.jpg"
-                alt="Akash Singh"
-                className="relative rounded-full w-64 h-64 md:w-80 md:h-80 object-cover border-4 border-blue-500/50 shadow-2xl"
-              />
-            </div>
-          </div>
+          <figure className="w-full max-w-[25rem] justify-self-center overflow-hidden rounded-2xl border border-white/15 bg-[#1b1c18] p-2 md:justify-self-end">
+            <Image
+              width={640}
+              height={640}
+              sizes="(max-width: 767px) min(90vw, 400px), 400px"
+              priority
+              src="/images/profile.jpg"
+              alt="Akash Singh"
+              className="aspect-square w-full rounded-xl object-cover"
+            />
+          </figure>
         </div>
       </section>
 
       {/* About Section */}
-      <section id="about" className="py-20 px-4">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl font-bold mb-12 text-center">About Me</h2>
-          <Card className="bg-gray-800/50 border-gray-700 backdrop-blur-sm">
-            <CardContent className="p-8">
-              <div className="grid md:grid-cols-2 gap-8">
+      <section id="about" className="border-t border-white/10 py-14 sm:py-20 px-5">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="mb-8 text-3xl font-semibold tracking-tight sm:text-4xl">About Me</h2>
+          <Card className="bg-[#1a1b17] border-white/10 text-stone-100">
+            <CardContent className="p-5 sm:p-8">
+              <div className="grid md:grid-cols-2 gap-5 sm:p-8">
                 <div>
-                  <h3 className="text-2xl font-semibold mb-4 text-blue-400">
+                  <h3 className="text-2xl font-semibold mb-4 text-lime-300">
                     Who I Am
                   </h3>
-                  <p className="text-gray-300 leading-relaxed">
+                  <p className="text-stone-300 leading-relaxed">
                     I’m a Site Reliability Engineer at Treebo Hospitality Ventures
                     in Bangalore. I troubleshoot production issues across booking
                     and payment services, automate operational workflows, and
@@ -343,39 +341,39 @@ const Portfolio = () => {
                   </p>
                 </div>
                 <div>
-                  <h3 className="text-2xl font-semibold mb-4 text-blue-400">
+                  <h3 className="text-2xl font-semibold mb-4 text-lime-300">
                     Education
                   </h3>
                   <div className="space-y-4">
                     <div>
                       <div className="flex items-start gap-3">
-                        <GraduationCap className="w-6 h-6 text-blue-400 mt-1" />
+                        <GraduationCap className="w-6 h-6 text-lime-300 mt-1" />
                         <div>
                           <h4 className="font-semibold text-lg">
                             B.Tech - Computer and Communication Engineering
                           </h4>
-                          <p className="text-gray-400">
+                          <p className="text-stone-400">
                             The LNM Institute of Information Technology
                           </p>
-                          <p className="text-sm text-gray-500">2022 – 2026 · Jaipur, Rajasthan</p>
+                          <p className="text-sm text-stone-400">2022 – 2026 · Jaipur, Rajasthan</p>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
-              <div className="mt-8 pt-8 border-t border-gray-700">
-                <div className="flex flex-wrap gap-6 text-gray-300">
+              <div className="mt-8 pt-8 border-t border-white/10">
+                <div className="flex flex-wrap gap-6 text-stone-300">
                   <div className="flex items-center gap-2">
-                    <MapPin className="w-5 h-5 text-blue-400" />
+                    <MapPin className="w-5 h-5 text-lime-300" />
                     <span>Bangalore, Karnataka</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Phone className="w-5 h-5 text-blue-400" />
+                    <Phone className="w-5 h-5 text-lime-300" />
                     <span>+91-8955807612</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Mail className="w-5 h-5 text-blue-400" />
+                    <Mail className="w-5 h-5 text-lime-300" />
                     <span>akashsingh512367@gmail.com</span>
                   </div>
                 </div>
@@ -385,22 +383,22 @@ const Portfolio = () => {
         </div>
       </section>
 
-      <section id="experience" className="scroll-mt-16 py-20 px-4">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl font-bold mb-12 text-center">Professional Experience</h2>
-          <div className="grid gap-6">
+      <section id="experience" className="border-t border-white/10 py-14 sm:py-20 px-5">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="mb-8 text-3xl font-semibold tracking-tight sm:text-4xl">Professional Experience</h2>
+          <div className="grid gap-4 border-l border-lime-300/25 pl-4 sm:pl-6">
             {experience.map(({ company, role, dates, location, highlights }) => (
-              <Card key={role} className="bg-gray-800/50 border-gray-700 backdrop-blur-sm">
+              <Card key={role} className="bg-[#1a1b17] border-white/10 text-stone-100">
                 <CardHeader>
-                  <CardTitle className="flex items-start gap-3 text-xl text-blue-400">
+                  <CardTitle className="flex items-start gap-3 text-xl text-lime-300">
                     <Briefcase className="w-5 h-5 shrink-0" />
                     {role}
                   </CardTitle>
-                  <CardDescription className="text-gray-300">{company}</CardDescription>
-                  <p className="text-sm text-gray-400">{dates} · {location}</p>
+                  <CardDescription className="text-stone-300">{company}</CardDescription>
+                  <p className="text-sm text-stone-400">{dates} · {location}</p>
                 </CardHeader>
                 <CardContent>
-                  <ul className="list-disc space-y-2 pl-5 text-gray-300">
+                  <ul className="list-disc space-y-2 pl-5 text-stone-300">
                     {highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
                   </ul>
                 </CardContent>
@@ -411,20 +409,20 @@ const Portfolio = () => {
       </section>
 
       {/* Skills Section */}
-      <section id="skills" className="py-20 px-4 bg-gray-900/50">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl font-bold mb-12 text-center">
+      <section id="skills" className="border-t border-white/10 py-14 sm:py-20 px-5 bg-[#151612]">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="mb-8 text-3xl font-semibold tracking-tight sm:text-4xl">
             Technical Skills
           </h2>
           <div className="grid md:grid-cols-3 gap-6">
             {Object.entries(skills).map(([category, items], idx) => (
               <Card
                 key={category}
-                className="bg-gray-800/50 border-gray-700 backdrop-blur-sm hover:border-blue-500/50 transition-all duration-300 hover:transform hover:scale-105"
+                className="bg-[#1a1b17] border-white/10 text-stone-100 hover:border-lime-300/50 transition-all duration-300 "
                 style={{ animationDelay: `${idx * 100}ms` }}
               >
                 <CardHeader>
-                  <CardTitle className="text-blue-400 capitalize">
+                  <CardTitle className="text-lime-300 capitalize">
                     {category}
                   </CardTitle>
                 </CardHeader>
@@ -433,7 +431,7 @@ const Portfolio = () => {
                     {items.map((skill) => (
                       <span
                         key={skill}
-                        className="px-3 py-1 bg-blue-500/10 text-blue-300 rounded-full text-sm border border-blue-500/30"
+                        className="px-3 py-1 bg-lime-300/10 text-lime-200 rounded-full text-sm border border-lime-300/20"
                       >
                         {skill}
                       </span>
@@ -444,9 +442,9 @@ const Portfolio = () => {
             ))}
           </div>
           <div className="mt-8">
-            <Card className="bg-gray-800/50 border-gray-700 backdrop-blur-sm">
+            <Card className="bg-[#1a1b17] border-white/10 text-stone-100">
               <CardHeader>
-                <CardTitle className="text-blue-400">CS Fundamentals</CardTitle>
+                <CardTitle className="text-lime-300">CS Fundamentals</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="flex flex-wrap gap-2">
@@ -460,7 +458,7 @@ const Portfolio = () => {
                   ].map((skill) => (
                     <span
                       key={skill}
-                      className="px-3 py-1 bg-purple-500/10 text-purple-300 rounded-full text-sm border border-purple-500/30"
+                      className="px-3 py-1 bg-lime-300/10 text-lime-200 rounded-full text-sm border border-lime-300/20"
                     >
                       {skill}
                     </span>
@@ -473,52 +471,52 @@ const Portfolio = () => {
       </section>
 
       {/* Projects Section */}
-      <section id="projects" className="py-20 px-4">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl font-bold mb-12 text-center">
+      <section id="projects" className="border-t border-white/10 py-14 sm:py-20 px-5">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="mb-8 text-3xl font-semibold tracking-tight sm:text-4xl">
             Featured Projects
           </h2>
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid md:grid-cols-2 gap-5 sm:p-8">
             {projects.map((project, idx) => (
               <Card
                 key={project.title}
-                className="bg-gray-800/50 border-gray-700 backdrop-blur-sm hover:border-blue-500/50 transition-all duration-300 hover:transform hover:-translate-y-2 flex flex-col"
+                className="bg-[#1a1b17] border-white/10 text-stone-100 hover:border-lime-300/50 transition-all duration-300 motion-safe:hover:-translate-y-1 flex flex-col"
                 style={{ animationDelay: `${idx * 150}ms` }}
               >
                 <CardHeader>
-                  <CardTitle className="text-xl text-blue-400">
+                  <CardTitle className="text-xl text-lime-300">
                     {project.title}
                   </CardTitle>
-                  <CardDescription className="text-gray-400">
+                  <CardDescription className="text-stone-400">
                     {project.description}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="flex-1 flex flex-col">
                   <div className="mb-4">
-                    <h4 className="text-sm font-semibold text-gray-300 mb-2">
+                    <h4 className="text-sm font-semibold text-stone-300 mb-2">
                       Key Features:
                     </h4>
                     <ul className="space-y-1">
                       {project.features.map((feature, i) => (
                         <li
                           key={i}
-                          className="text-sm text-gray-400 flex items-start gap-2"
+                          className="text-sm text-stone-400 flex items-start gap-2"
                         >
-                          <span className="text-blue-400 mt-1">•</span>
+                          <span className="text-lime-300 mt-1">•</span>
                           <span>{feature}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
                   <div className="mb-4">
-                    <h4 className="text-sm font-semibold text-gray-300 mb-2">
+                    <h4 className="text-sm font-semibold text-stone-300 mb-2">
                       Tech Stack:
                     </h4>
                     <div className="flex flex-wrap gap-2">
                       {project.tech.map((tech) => (
                         <span
                           key={tech}
-                          className="px-2 py-1 bg-gray-700 text-gray-300 rounded text-xs"
+                          className="px-2 py-1 bg-white/10 text-stone-300 rounded text-xs"
                         >
                           {tech}
                         </span>
@@ -530,7 +528,7 @@ const Portfolio = () => {
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-sm text-blue-400 hover:text-blue-300 transition-colors"
+                      className="flex items-center gap-2 text-sm text-lime-300 hover:text-lime-200 transition-colors"
                     >
                       <Github className="w-4 h-4" />
                       <span>Code</span>
@@ -539,7 +537,7 @@ const Portfolio = () => {
                       href={project.demo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-sm text-blue-400 hover:text-blue-300 transition-colors"
+                      className="flex items-center gap-2 text-sm text-lime-300 hover:text-lime-200 transition-colors"
                     >
                       <ExternalLink className="w-4 h-4" />
                       <span>Demo</span>
@@ -553,24 +551,24 @@ const Portfolio = () => {
       </section>
 
       {/* Achievements Section */}
-      <section id="achievements" className="py-20 px-4 bg-gray-900/50">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl font-bold mb-12 text-center">Achievements</h2>
+      <section id="achievements" className="border-t border-white/10 py-14 sm:py-20 px-5 bg-[#151612]">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="mb-8 text-3xl font-semibold tracking-tight sm:text-4xl">Achievements</h2>
           <div className="grid md:grid-cols-2 gap-6">
             {achievements.map((achievement, idx) => (
               <Card
                 key={achievement.title}
-                className="bg-gray-800/50 border-gray-700 backdrop-blur-sm hover:border-purple-500/50 transition-all duration-300 hover:transform hover:scale-105"
+                className="bg-[#1a1b17] border-white/10 text-stone-100 hover:border-lime-300/50 transition-all duration-300 "
                 style={{ animationDelay: `${idx * 100}ms` }}
               >
                 <CardContent className="p-6 text-center">
-                  <div className="inline-flex items-center justify-center w-12 h-12 bg-purple-500/10 rounded-full mb-4">
-                    <div className="text-purple-400">{achievement.icon}</div>
+                  <div className="inline-flex items-center justify-center w-12 h-12 bg-lime-300/10 rounded-full mb-4">
+                    <div className="text-lime-300">{achievement.icon}</div>
                   </div>
-                  <h3 className="font-semibold text-lg mb-2 text-purple-400">
+                  <h3 className="font-semibold text-lg mb-2 text-lime-300">
                     {achievement.title}
                   </h3>
-                  <p className="text-gray-400 text-sm">
+                  <p className="text-stone-400 text-sm">
                     {achievement.description}
                   </p>
                 </CardContent>
@@ -580,7 +578,7 @@ const Portfolio = () => {
 
           {/* Coding Profiles */}
           <div id="profiles" className="mt-16 scroll-mt-20">
-            <h3 className="text-3xl font-bold mb-8 text-center">
+            <h3 className="mb-6 text-2xl font-semibold tracking-tight">
               Coding Profiles
             </h3>
             <div className="grid md:grid-cols-2 gap-6">
@@ -593,7 +591,7 @@ const Portfolio = () => {
                   className="block"
                 >
                   <Card
-                    className="bg-gray-800/50 border-gray-700 backdrop-blur-sm hover:border-blue-500/50 transition-all duration-300 hover:transform hover:scale-105 h-full"
+                    className="bg-[#1a1b17] border-white/10 text-stone-100 hover:border-lime-300/50 transition-all duration-300  h-full"
                     style={{ animationDelay: `${idx * 100}ms` }}
                   >
                     <CardContent className="p-6 text-center">
@@ -603,10 +601,10 @@ const Portfolio = () => {
                         <Code className="w-8 h-8 text-white" />
                       </div>
                       <h3 className="font-bold text-xl mb-2">{profile.name}</h3>
-                      <p className="text-gray-400 text-sm mb-2">
+                      <p className="text-stone-400 text-sm mb-2">
                         @{profile.username}
                       </p>
-                      <div className="flex items-center justify-center gap-2 mt-3 text-gray-400 text-sm">
+                      <div className="flex items-center justify-center gap-2 mt-3 text-stone-400 text-sm">
                         <span>View Profile</span>
                         <ExternalLink className="w-4 h-4" />
                       </div>
@@ -621,46 +619,46 @@ const Portfolio = () => {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-20 px-4">
+      <section id="contact" className="border-t border-white/10 py-14 sm:py-20 px-5">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-4xl font-bold mb-6">Let&apos;s Connect</h2>
-          <p className="text-gray-400 mb-12 text-lg">
+          <p className="text-stone-400 mb-12 text-lg">
             Reach out by email, phone, or LinkedIn.
           </p>
           <div className="grid md:grid-cols-3 gap-6">
-            <Card className="bg-gray-800/50 border-gray-700 backdrop-blur-sm hover:border-blue-500/50 transition-all duration-300">
+            <Card className="bg-[#1a1b17] border-white/10 text-stone-100 hover:border-lime-300/50 transition-all duration-300">
               <CardContent className="p-6 text-center">
-                <Mail className="w-8 h-8 text-blue-400 mx-auto mb-4" />
+                <Mail className="w-8 h-8 text-lime-300 mx-auto mb-4" />
                 <h3 className="font-semibold mb-2">Email</h3>
                 <a
                   href="mailto:akashsingh512367@gmail.com"
-                  className="text-gray-400 hover:text-blue-400 transition-colors text-sm"
+                  className="break-words text-stone-400 hover:text-lime-300 transition-colors text-sm"
                 >
                   akashsingh512367@gmail.com
                 </a>
               </CardContent>
             </Card>
-            <Card className="bg-gray-800/50 border-gray-700 backdrop-blur-sm hover:border-blue-500/50 transition-all duration-300">
+            <Card className="bg-[#1a1b17] border-white/10 text-stone-100 hover:border-lime-300/50 transition-all duration-300">
               <CardContent className="p-6 text-center">
-                <Phone className="w-8 h-8 text-blue-400 mx-auto mb-4" />
+                <Phone className="w-8 h-8 text-lime-300 mx-auto mb-4" />
                 <h3 className="font-semibold mb-2">Phone</h3>
                 <a
                   href="tel:+918955807612"
-                  className="text-gray-400 hover:text-blue-400 transition-colors text-sm"
+                  className="break-words text-stone-400 hover:text-lime-300 transition-colors text-sm"
                 >
                   +91-8955807612
                 </a>
               </CardContent>
             </Card>
-            <Card className="bg-gray-800/50 border-gray-700 backdrop-blur-sm hover:border-blue-500/50 transition-all duration-300">
+            <Card className="bg-[#1a1b17] border-white/10 text-stone-100 hover:border-lime-300/50 transition-all duration-300">
               <CardContent className="p-6 text-center">
-                <Linkedin className="w-8 h-8 text-blue-400 mx-auto mb-4" />
+                <Linkedin className="w-8 h-8 text-lime-300 mx-auto mb-4" />
                 <h3 className="font-semibold mb-2">LinkedIn</h3>
                 <a
                   href="https://www.linkedin.com/in/akash-singh-114536246/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-blue-400 transition-colors text-sm"
+                  className="break-words text-stone-400 hover:text-lime-300 transition-colors text-sm"
                 >
                   Connect with me
                 </a>
@@ -671,9 +669,9 @@ const Portfolio = () => {
       </section>
 
       {/* Footer */}
-      <footer className="bg-gray-900 border-t border-gray-800 py-8 px-4">
-        <div className="max-w-7xl mx-auto text-center">
-          <p className="text-gray-400">
+      <footer className="bg-[#111110] border-t border-white/10 py-8 px-5">
+        <div className="max-w-6xl mx-auto text-center">
+          <p className="text-stone-400">
             © Akash Singh. Built with Next.js, React, and Tailwind CSS.
           </p>
           <div className="flex justify-center gap-6 mt-4">
@@ -681,7 +679,7 @@ const Portfolio = () => {
               href="https://github.com/Akashciph09"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-400 hover:text-blue-400 transition-colors"
+              className="text-stone-400 hover:text-lime-300 transition-colors"
               title="GitHub"
             >
               <Github className="w-5 h-5" />
@@ -690,7 +688,7 @@ const Portfolio = () => {
               href="https://www.linkedin.com/in/akash-singh-114536246/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-400 hover:text-blue-400 transition-colors"
+              className="text-stone-400 hover:text-lime-300 transition-colors"
               title="LinkedIn"
             >
               <Linkedin className="w-5 h-5" />
@@ -699,7 +697,7 @@ const Portfolio = () => {
               href="https://leetcode.com/u/singh_akash09/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-400 hover:text-orange-400 transition-colors"
+              className="text-stone-400 hover:text-orange-400 transition-colors"
               title="LeetCode"
             >
               <Code className="w-5 h-5" />
@@ -708,7 +706,7 @@ const Portfolio = () => {
               href="https://codeforces.com/profile/Akashlnm09"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-400 hover:text-cyan-400 transition-colors"
+              className="text-stone-400 hover:text-cyan-400 transition-colors"
               title="Codeforces"
             >
               <Trophy className="w-5 h-5" />
@@ -717,22 +715,6 @@ const Portfolio = () => {
         </div>
       </footer>
 
-      <style jsx>{`
-        @keyframes fade-in {
-          from {
-            opacity: 0;
-            transform: translateY(20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        .animate-fade-in {
-          animation: fade-in 1s ease-out;
-        }
-      `}</style>
     </div>
   );
 };
