@@ -333,11 +333,12 @@ const Portfolio = () => {
                     Who I Am
                   </h3>
                   <p className="text-stone-300 leading-relaxed">
-                    I’m a Site Reliability Engineer at Treebo Hospitality Ventures
-                    in Bangalore. I troubleshoot production issues across booking
-                    and payment services, automate operational workflows, and
-                    optimize PostgreSQL queries. I also build full-stack products
-                    such as CodeRoom, a collaborative coding interview platform.
+                    I’m a software development engineer based in Bangalore. I build
+                    full-stack applications with TypeScript, React, and Node.js,
+                    from the user interface to backend APIs and data models.
+                    I built CodeRoom for real-time collaborative coding interviews
+                    and HireBoard to help recruiters manage job openings and applicants
+                    track their progress.
                   </p>
                 </div>
                 <div>
