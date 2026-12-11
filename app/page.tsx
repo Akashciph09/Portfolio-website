@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
+import Image from "next/image";
 import {
   Github,
   Linkedin,
@@ -9,7 +10,6 @@ import {
   MapPin,
   ExternalLink,
   Code,
-  Award,
   Briefcase,
   GraduationCap,
   Menu,
@@ -25,6 +25,17 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
+const sections = [
+  "Home",
+  "About",
+  "Experience",
+  "Skills",
+  "Projects",
+  "Achievements",
+  "Profiles",
+  "Contact",
+];
+
 const Portfolio = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
@@ -34,31 +45,22 @@ const Portfolio = () => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
 
-      const sections = [
-        "home",
-        "about",
-        "skills",
-        "projects",
-        "achievements",
-        "profiles",
-        "contact",
-      ];
-      const current = sections.find((section) => {
-        const element = document.getElementById(section);
+      const current = [...sections].reverse().find((section) => {
+        const element = document.getElementById(section.toLowerCase());
         if (element) {
           const rect = element.getBoundingClientRect();
           return rect.top <= 100 && rect.bottom >= 100;
         }
         return false;
       });
-      if (current) setActiveSection(current);
+      if (current) setActiveSection(current.toLowerCase());
     };
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const scrollToSection = (id) => {
+  const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
@@ -66,90 +68,85 @@ const Portfolio = () => {
     }
   };
 
+  const experience = [
+    {
+      company: "Treebo Hospitality Ventures",
+      role: "Site Reliability Engineer",
+      dates: "Jul 2026 – Present",
+      location: "Bangalore, Karnataka",
+      highlights: [
+        "Led on-call triage and root cause analysis for 100+ production issues across booking and payment services, using application logs, database records, and audit trails.",
+        "Fixed Razorpay reconciliation failures involving missing capture callbacks, payment links, and status sync between reservation and property management systems.",
+        "Resolved reservation defects causing overbooking, booking failures, rate and inventory sync errors, and incorrect sold-out listings.",
+        "Optimized PostgreSQL queries across Metabase dashboards, reducing database load and recurring compute costs.",
+      ],
+    },
+    {
+      company: "Treebo Hospitality Ventures",
+      role: "Site Reliability Engineer Intern",
+      dates: "Jan 2026 – Jun 2026",
+      location: "Bangalore, Karnataka",
+      highlights: [
+        "Automated hotel rate updates to Google Hotel Ads with Python, preventing approximately ₹1 lakh per month in revenue loss from stale prices.",
+        "Co-built a hackathon-winning AI search visibility tool with TanStack Start, Supabase, and the Vercel AI SDK. It tracked Treebo mentions in ChatGPT and Gemini and generated SEO briefs and landing pages from verified hotel data.",
+      ],
+    },
+    {
+      company: "Zlich",
+      role: "Software Development Engineer Intern",
+      dates: "Aug 2025 – Dec 2025",
+      location: "Jaipur, Rajasthan",
+      highlights: [
+        "Built a two-stage Amazon SQS pipeline to decouple push notification generation from Firebase Cloud Messaging delivery.",
+        "Built TipTop’s Click Push reminders for users inactive for 40 minutes, with purchase suppression, stock checks, and per-user caps. Chained delayed SQS messages and used atomic Redis Lua to prevent duplicate reminder claims.",
+        "Integrated Delhivery webhooks to automate settlements and refunds and surface shipment status updates.",
+        "Integrated the WhatsApp Business API to automate order confirmations.",
+      ],
+    },
+  ];
+
   const skills = {
-    languages: [
-      "C/C++",
-      "Java",
-      "Python",
-      "TypeScript",
-      "JavaScript",
-      "HTML/CSS",
-    ],
-    frameworks: ["React.js", "Next.js", "Express.js", "Node.js", "TailwindCSS"],
-    tools: ["MongoDB", "MySQL", "Docker", "Git/GitHub", "Linux", "VS Code"],
-    other: ["Redux", "Zod", "NextAuth", "JWT", "Socket.IO", "RESTful APIs"],
+    Languages: ["C/C++", "Java", "Python", "JavaScript", "TypeScript", "HTML/CSS"],
+    "Libraries & Frameworks": ["React", "Redux", "Next.js", "Express", "Tailwind CSS", "Zod"],
+    Tools: ["Node.js", "MongoDB", "MySQL", "Docker", "Kubernetes", "Grafana", "Metabase", "Git/GitHub", "Linux", "VS Code"],
   };
 
   const projects = [
     {
-      title: "EchoBox",
-      description:
-        "An anonymous feedback messenger app with AI-powered message suggestions using Google Gemini API.",
-      tech: [
-        "Next.js",
-        "React",
-        "Tailwind CSS",
-        "NextAuth",
-        "Gemini API",
-        "TypeScript",
-      ],
+      title: "CodeRoom",
+      description: "Real-time collaborative coding interviews with isolated grading and private interviewer review tools.",
+      tech: ["TypeScript", "React", "Express", "PostgreSQL", "Redis", "Docker"],
       features: [
-        "Personalized user dashboard to view received messages",
-        "Unique URL per user for collecting anonymous messages",
-        "AI-powered message suggestions for enhanced engagement",
+        "Synchronized a shared Monaco editor across API instances with Yjs, WebSockets, and Redis pub/sub. Each room uses an immutable question version.",
+        "Ran tests in isolated Docker containers through BullMQ, recovered missed jobs through a PostgreSQL outbox, and used idempotency keys to prevent duplicate submissions.",
+        "Built private interviewer notes, a submission timeline, and AI-drafted summaries linked to interview evidence.",
+        "Deployed to a 1 GB Azure VM with Docker Compose and GitHub Actions, tagging all four images with the same commit SHA.",
       ],
-      github: "https://github.com/Akashciph09/EchoBox",
+      github: "https://github.com/Akashciph09/CodeRoom",
+      demo: "https://app.172-128-33-87.sslip.io/login?next=%2F",
     },
     {
-      title: "Collaborative Whiteboard",
-      description:
-        "Full-stack real-time collaborative drawing application with sub-second latency.",
-      tech: ["React.js", "Node.js", "Socket.IO", "MongoDB", "RESTful APIs"],
+      title: "HireBoard",
+      description: "A job board where recruiters manage openings and applicants track their applications.",
+      tech: ["React", "Node.js", "Express", "MongoDB Atlas", "Vercel"],
       features: [
-        "Real-time drawing with sub-second latency for multiple users",
-        "JWT authentication and secure canvas sharing",
-        "Optimized MongoDB schema reducing query times by 40%",
-        "Supports 1000+ concurrent users",
-      ],
-      github: "https://github.com/Akashciph09/Collaborative-whiteboard-",
-      demo: "https://whiteboard-tutorial-eight.vercel.app/",
-    },
-    {
-      title: "Job Space",
-      description:
-        "Responsive job portal with advanced filtering and seamless user experience.",
-      tech: ["Vite", "React", "Express.js", "Node.js", "MongoDB"],
-      features: [
-        "Fast and intuitive browsing experience",
-        "Advanced job filtering by user preferences",
-        "Robust backend APIs with Express.js",
-        "Seamless CRUD operations with MongoDB",
+        "Enabled recruiters to post openings and update application statuses, and applicants to search listings, apply, and track progress.",
+        "Implemented JWT authentication and server-side role and ownership checks. Verified the posting-to-status workflow end to end in Chrome.",
       ],
       github: "https://github.com/Akashciph09/Job-Space",
-      demo: "https://job-space-project-frontend.vercel.app/",
+      demo: "https://hireboard-cyan.vercel.app/",
     },
   ];
 
   const achievements = [
     {
-      title: "Competitive Programming",
-      description: "Max 1257 (Pupil) rating on Codeforces",
-      icon: <Award className="w-6 h-6" />,
-    },
-    {
       title: "Problem Solving",
-      description:
-        "Solved 400+ DSA problems across LeetCode, GeeksforGeeks, and Codeforces",
+      description: "Solved 400+ data structures and algorithms problems across Codeforces, LeetCode, and GeeksforGeeks.",
       icon: <Code className="w-6 h-6" />,
     },
     {
-      title: "Contest Participation",
-      description: "Competed in 20+ coding contests",
-      icon: <Award className="w-6 h-6" />,
-    },
-    {
-      title: "JEE Mains",
-      description: "96.17 percentile - Top 3% of students",
+      title: "JEE Main",
+      description: "Scored in the 96.89th percentile.",
       icon: <GraduationCap className="w-6 h-6" />,
     },
   ];
@@ -158,28 +155,14 @@ const Portfolio = () => {
     {
       name: "LeetCode",
       url: "https://leetcode.com/u/singh_akash09/",
-      stats: "Max Rating: 1604",
       color: "from-orange-400 to-yellow-500",
-      username: "singh_akash09", // added
+      username: "singh_akash09",
     },
     {
       name: "Codeforces",
       url: "https://codeforces.com/profile/Akashlnm09",
-      stats: "Max Rating: 1257 (Pupil)",
       color: "from-blue-400 to-cyan-500",
-      username: "Akashlnm09", // added
-    },
-    {
-      name: "GeeksforGeeks",
-      url: "https://www.geeksforgeeks.org/user/akashsingep8j/e",
-      color: "from-green-400 to-emerald-500",
-      username: "akashsingep8j", // added
-    },
-    {
-      name: "Coding Ninjas",
-      url: "https://www.naukri.com/code360/profile/akashhsingh",
-      color: "from-red-400 to-orange-500",
-      username: "akashhsingh", // added
+      username: "Akashlnm09",
     },
   ];
   return (
@@ -199,16 +182,8 @@ const Portfolio = () => {
             </div>
 
             {/* Desktop Menu */}
-            <div className="hidden md:flex space-x-8">
-              {[
-                "Home",
-                "About",
-                "Skills",
-                "Projects",
-                "Achievements",
-                "Profiles",
-                "Contact",
-              ].map((item) => (
+            <div className="hidden lg:flex space-x-6">
+              {sections.map((item) => (
                 <button
                   key={item}
                   onClick={() => scrollToSection(item.toLowerCase())}
@@ -225,7 +200,9 @@ const Portfolio = () => {
 
             {/* Mobile Menu Button */}
             <button
-              className="md:hidden"
+              className="lg:hidden"
+              aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"}
+              aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               {mobileMenuOpen ? <X /> : <Menu />}
@@ -235,17 +212,9 @@ const Portfolio = () => {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden bg-gray-900 border-t border-gray-800">
+          <div className="lg:hidden bg-gray-900 border-t border-gray-800">
             <div className="px-2 pt-2 pb-3 space-y-1">
-              {[
-                "Home",
-                "About",
-                "Skills",
-                "Projects",
-                "Achievements",
-                "Profiles",
-                "Contact",
-              ].map((item) => (
+              {sections.map((item) => (
                 <button
                   key={item}
                   onClick={() => scrollToSection(item.toLowerCase())}
@@ -267,16 +236,16 @@ const Portfolio = () => {
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6 animate-fade-in">
             <h1 className="text-5xl md:text-7xl font-bold">
-              Hi, I'm{" "}
+              Hi, I&apos;m{" "}
               <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
                 Akash Singh
               </span>
             </h1>
             <h2 className="text-2xl md:text-3xl text-gray-300">
-              Full Stack Developer
+              Site Reliability Engineer
             </h2>
             <p className="text-gray-400 text-lg">
-              Computer Science Student | Mern Stack | Competitive Programmer
+              Production reliability, automation, and full-stack engineering
             </p>
             <div className="flex gap-4 pt-4">
               <Button
@@ -331,7 +300,7 @@ const Portfolio = () => {
                 <Trophy className="w-6 h-6" />
               </a>
               <a
-                href="mailto:akashh.singh299@gmail.com"
+                href="mailto:akashsingh512367@gmail.com"
                 className="text-gray-400 hover:text-blue-400 transition-colors"
                 title="Email"
               >
@@ -342,7 +311,9 @@ const Portfolio = () => {
           <div className="flex justify-center">
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full blur-3xl opacity-30 animate-pulse"></div>
-              <img
+              <Image
+                width={320}
+                height={320}
                 src="/images/profile.jpg"
                 alt="Akash Singh"
                 className="relative rounded-full w-64 h-64 md:w-80 md:h-80 object-cover border-4 border-blue-500/50 shadow-2xl"
@@ -364,14 +335,11 @@ const Portfolio = () => {
                     Who I Am
                   </h3>
                   <p className="text-gray-300 leading-relaxed">
-                    Hey there! I’m a final-year Computer Science student who
-                    loves creating clean, functional, and scalable web
-                    applications. I work mainly with the MERN stack and enjoy
-                    solving challenging problems through DSA and OOP. I’m all
-                    about building things that make an impact — whether it’s a
-                    sleek user interface or a well-structured backend. Always
-                    learning, always improving, and ready to contribute to a
-                    growth-focused team.
+                    I’m a Site Reliability Engineer at Treebo Hospitality Ventures
+                    in Bangalore. I troubleshoot production issues across booking
+                    and payment services, automate operational workflows, and
+                    optimize PostgreSQL queries. I also build full-stack products
+                    such as CodeRoom, a collaborative coding interview platform.
                   </p>
                 </div>
                 <div>
@@ -387,23 +355,9 @@ const Portfolio = () => {
                             B.Tech - Computer and Communication Engineering
                           </h4>
                           <p className="text-gray-400">
-                            The LNM Institute Of Information Technology, Jaipur
+                            The LNM Institute of Information Technology
                           </p>
-                          <p className="text-sm text-gray-500">2022 - 2026</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div>
-                      <div className="flex items-start gap-3">
-                        <GraduationCap className="w-6 h-6 text-blue-400 mt-1" />
-                        <div>
-                          <h4 className="font-semibold">
-                            Senior Secondary (12th)
-                          </h4>
-                          <p className="text-gray-400">
-                            Dawn Washco School, Mau, UP
-                          </p>
-                          <p className="text-sm text-gray-500">2019 - 2021</p>
+                          <p className="text-sm text-gray-500">2022 – 2026 · Jaipur, Rajasthan</p>
                         </div>
                       </div>
                     </div>
@@ -414,7 +368,7 @@ const Portfolio = () => {
                 <div className="flex flex-wrap gap-6 text-gray-300">
                   <div className="flex items-center gap-2">
                     <MapPin className="w-5 h-5 text-blue-400" />
-                    <span>Jaipur, Rajasthan</span>
+                    <span>Bangalore, Karnataka</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Phone className="w-5 h-5 text-blue-400" />
@@ -422,12 +376,37 @@ const Portfolio = () => {
                   </div>
                   <div className="flex items-center gap-2">
                     <Mail className="w-5 h-5 text-blue-400" />
-                    <span>akashh.singh299@gmail.com</span>
+                    <span>akashsingh512367@gmail.com</span>
                   </div>
                 </div>
               </div>
             </CardContent>
           </Card>
+        </div>
+      </section>
+
+      <section id="experience" className="scroll-mt-16 py-20 px-4">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-4xl font-bold mb-12 text-center">Professional Experience</h2>
+          <div className="grid gap-6">
+            {experience.map(({ company, role, dates, location, highlights }) => (
+              <Card key={role} className="bg-gray-800/50 border-gray-700 backdrop-blur-sm">
+                <CardHeader>
+                  <CardTitle className="flex items-start gap-3 text-xl text-blue-400">
+                    <Briefcase className="w-5 h-5 shrink-0" />
+                    {role}
+                  </CardTitle>
+                  <CardDescription className="text-gray-300">{company}</CardDescription>
+                  <p className="text-sm text-gray-400">{dates} · {location}</p>
+                </CardHeader>
+                <CardContent>
+                  <ul className="list-disc space-y-2 pl-5 text-gray-300">
+                    {highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                  </ul>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -437,7 +416,7 @@ const Portfolio = () => {
           <h2 className="text-4xl font-bold mb-12 text-center">
             Technical Skills
           </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-3 gap-6">
             {Object.entries(skills).map(([category, items], idx) => (
               <Card
                 key={category}
@@ -475,7 +454,9 @@ const Portfolio = () => {
                     "Operating Systems",
                     "Computer Networks",
                     "DBMS",
-                    "OOPs",
+                    "OOP",
+                    "Low-Level Design",
+                    "Design Patterns",
                   ].map((skill) => (
                     <span
                       key={skill}
@@ -497,7 +478,7 @@ const Portfolio = () => {
           <h2 className="text-4xl font-bold mb-12 text-center">
             Featured Projects
           </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 gap-8">
             {projects.map((project, idx) => (
               <Card
                 key={project.title}
@@ -575,7 +556,7 @@ const Portfolio = () => {
       <section id="achievements" className="py-20 px-4 bg-gray-900/50">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-4xl font-bold mb-12 text-center">Achievements</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-2 gap-6">
             {achievements.map((achievement, idx) => (
               <Card
                 key={achievement.title}
@@ -598,11 +579,11 @@ const Portfolio = () => {
           </div>
 
           {/* Coding Profiles */}
-          <div id="profiles" className="mt-16">
+          <div id="profiles" className="mt-16 scroll-mt-20">
             <h3 className="text-3xl font-bold mb-8 text-center">
               Coding Profiles
             </h3>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid md:grid-cols-2 gap-6">
               {codingProfiles.map((profile, idx) => (
                 <a
                   key={profile.name}
@@ -625,9 +606,6 @@ const Portfolio = () => {
                       <p className="text-gray-400 text-sm mb-2">
                         @{profile.username}
                       </p>
-                      <p className="text-blue-400 text-sm font-semibold">
-                        {profile.stats}
-                      </p>
                       <div className="flex items-center justify-center gap-2 mt-3 text-gray-400 text-sm">
                         <span>View Profile</span>
                         <ExternalLink className="w-4 h-4" />
@@ -639,47 +617,15 @@ const Portfolio = () => {
             </div>
           </div>
 
-          <div className="mt-12">
-            <Card className="bg-gray-800/50 border-gray-700 backdrop-blur-sm">
-              <CardHeader>
-                <CardTitle className="text-purple-400">
-                  Extracurricular Activities
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
-                  <div className="flex items-start gap-3">
-                    <Briefcase className="w-5 h-5 text-purple-400 mt-1" />
-                    <div>
-                      <h4 className="font-semibold">
-                        Content Writer - E-Summit 2024
-                      </h4>
-                      <p className="text-sm text-gray-400">January 2024</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Briefcase className="w-5 h-5 text-purple-400 mt-1" />
-                    <div>
-                      <h4 className="font-semibold">
-                        Public Relations Team - Plinth 2024 (Techfest)
-                      </h4>
-                      <p className="text-sm text-gray-400">January 2024</p>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
         </div>
       </section>
 
       {/* Contact Section */}
       <section id="contact" className="py-20 px-4">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl font-bold mb-6">Let's Connect</h2>
+          <h2 className="text-4xl font-bold mb-6">Let&apos;s Connect</h2>
           <p className="text-gray-400 mb-12 text-lg">
-            I'm currently looking for new opportunities. Whether you have a
-            question or just want to say hi, feel free to reach out!
+            Reach out by email, phone, or LinkedIn.
           </p>
           <div className="grid md:grid-cols-3 gap-6">
             <Card className="bg-gray-800/50 border-gray-700 backdrop-blur-sm hover:border-blue-500/50 transition-all duration-300">
@@ -687,10 +633,10 @@ const Portfolio = () => {
                 <Mail className="w-8 h-8 text-blue-400 mx-auto mb-4" />
                 <h3 className="font-semibold mb-2">Email</h3>
                 <a
-                  href="mailto:akashh.singh299@gmail.com"
+                  href="mailto:akashsingh512367@gmail.com"
                   className="text-gray-400 hover:text-blue-400 transition-colors text-sm"
                 >
-                  akashh.singh299@gmail.com
+                  akashsingh512367@gmail.com
                 </a>
               </CardContent>
             </Card>
@@ -728,7 +674,7 @@ const Portfolio = () => {
       <footer className="bg-gray-900 border-t border-gray-800 py-8 px-4">
         <div className="max-w-7xl mx-auto text-center">
           <p className="text-gray-400">
-            © 2024 Akash Singh. Built with Next.js, React, and Tailwind CSS.
+            © Akash Singh. Built with Next.js, React, and Tailwind CSS.
           </p>
           <div className="flex justify-center gap-6 mt-4">
             <a
@@ -766,15 +712,6 @@ const Portfolio = () => {
               title="Codeforces"
             >
               <Trophy className="w-5 h-5" />
-            </a>
-            <a
-              href="https://auth.geeksforgeeks.org/user/yourusername"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-400 hover:text-green-400 transition-colors"
-              title="GeeksforGeeks"
-            >
-              <Award className="w-5 h-5" />
             </a>
           </div>
         </div>
